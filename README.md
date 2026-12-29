@@ -1,22 +1,34 @@
 <div align="center">
-
-# Google Photos Takeout Organizer
-
-Organize a Google Photos Takeout export into a chronological library while preserving albums.
-
-[Quick start](#quick-start) · [Output](#output) · [Documentation](#documentation)
-
+  <h1>Google Photos Takeout Organizer</h1>
+  <p><strong>From a messy export to a tidy library.</strong></p>
+  <p>A Python script that turns a Google Photos Takeout into folders by year and keeps your albums.</p>
+  <p>
+    <img alt="Python: 3.10+" src="https://img.shields.io/badge/Python-3.10%2B-3776ab?style=flat-square" />
+    <img alt="platforms: macOS | Linux | Windows" src="https://img.shields.io/badge/platforms-macOS%20%7C%20Linux%20%7C%20Windows-2878e8?style=flat-square" />
+    <img alt="ExifTool: optional" src="https://img.shields.io/badge/ExifTool-optional-2b8a66?style=flat-square" />
+    <a href="LICENSE"><img alt="license: MIT" src="https://img.shields.io/badge/license-MIT-8b5cf6?style=flat-square" /></a>
+  </p>
+  <p>
+    <a href="#features">Features</a> ·
+    <a href="#quick-start">Quick start</a> ·
+    <a href="#output">Output</a> ·
+    <a href="#documentation">Documentation</a> ·
+    <a href="#license">License</a>
+  </p>
 </div>
 
-The Python script reads Takeout folders or ZIP archives and copies supported media into a new folder. It uses Takeout sidecar dates when available, with embedded media timestamps as a fallback. Original files are left untouched.
+---
 
-## Highlights
+## Features
 
-- Builds a year-based `Fotos/` library and recreates albums under `Albums/`.
-- Keeps detected Apple Live Photo pairs together.
-- Places files without a usable capture date in `Files Without Metadata/` for review.
-- Can embed date and GPS metadata into copied media with ExifTool.
-- Supports localized Google Photos folder names and Takeout year folders.
+| Feature | What it does |
+| --- | --- |
+| 📅 **Sorted by year** | Uses Takeout dates first, embedded timestamps second |
+| 🖼️ **Albums preserved** | Recreated in their own folders |
+| 📱 **Live Photos stay together** | Detected image and video pairs are kept as pairs |
+| 📍 **Dates and GPS** | Can be written into the copies with ExifTool |
+| 🌍 **Localized exports** | Recognizes translated Google Photos folder names |
+| 🛟 **Originals untouched** | Works on copies, with a dry run to preview the result |
 
 ## Quick start
 
@@ -50,3 +62,6 @@ organized-photos/
 - [Metadata and localization](docs/metadata-and-localization.md): date and GPS handling, report details, and recognized folder names.
 - [Troubleshooting](docs/troubleshooting.md): common input, extraction, and media metadata issues.
 
+## License
+
+Released under the [MIT License](LICENSE).
